@@ -122,17 +122,17 @@ function EnhancedShopSorting:sortDisplayItems(items)
 
         if workWidth ~= nil and workWidth ~= 0 then
             table.insert(workWidths, workWidth)
---         else
---             Either no working width or a variable one
---             local workingWidthConfig = safeGetValue(item, "specs.workingWidthConfig")
---             if workingWidthConfig ~= nil and workingWidthConfig ~= 0 then
---                 Variable working width
---                 for _, workingWidthTable in pairs(workingWidthConfig) do
---                     for _, workWidthEntry in ipairs(workingWidthTable) do
---                         table.insert(workWidths, workWidthEntry.width)
---                     end
---                 end
---             end
+        else
+            -- Either no working width or a variable one
+            local workingWidthConfig = safeGetValue(item, "specs.workingWidthConfig")
+            if workingWidthConfig ~= nil and workingWidthConfig ~= 0 then
+                -- Variable working width
+                for _, workingWidthTable in pairs(workingWidthConfig) do
+                    for _, workWidthEntry in ipairs(workingWidthTable) do
+                        table.insert(workWidths, workWidthEntry.width)
+                    end
+                end
+            end
         end
         local maxWidth = math.max(table.unpack(workWidths))
         return maxWidth
