@@ -96,9 +96,9 @@ function EnhancedShopSorting:sortDisplayItems(items)
         local capacity = safeGetValue(item, "specs.capacity") -- may be nil
 
 
-        if item.name =="Flatbed Aluminium" then
-            Log:debug("name: %s", item.name)
-        end
+--         if item.name =="Flatbed Aluminium" then
+--             Log:debug("name: %s", item.name)
+--         end
 
         if type(capacity)== "number" then
             table.insert(capacities, capacity)
@@ -118,7 +118,7 @@ function EnhancedShopSorting:sortDisplayItems(items)
 
         local minCapacity=0
         local maxCapacity=0
-        Log:debug("name: %s", item.name)
+--         Log:debug("name: %s", item.name)
 
         if capacities[1] ~= nil then
             minCapacity = math.min(table.unpack(capacities))
