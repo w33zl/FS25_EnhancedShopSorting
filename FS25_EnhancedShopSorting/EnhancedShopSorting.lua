@@ -90,17 +90,22 @@ function EnhancedShopSorting:sortDisplayItems(items)
         return t or default
     end
 
-    local function getMaxCapacity(item)
+    local function getCapacity(item)
 
-        local capacities = {0}
+        local capacities = {}
         local capacity = safeGetValue(item, "specs.capacity") -- may be nil
+
+
+        if item.name =="Flatbed Aluminium" then
+            Log:debug("name: %s", item.name)
+        end
 
         if type(capacity)== "number" then
             table.insert(capacities, capacity)
         elseif type(capacity)== "table" then
             for _, capacityConfiguration in pairs(capacity) do
                 for _, fillUnit in pairs(capacityConfiguration.fillUnits) do
-                    if fillUnit.capacity ~= nil and type(fillUnit.capacity)== "number" then
+                    if fillUnit.capacity ~= nil and fillUnit.capacity ~= 0 and type(fillUnit.capacity)== "number" then
                         if fillUnit.unit=="unit_cubicShort" then --unit_cubicShort
                             table.insert(capacities, fillUnit.capacity*1000)
                         else
@@ -110,8 +115,27 @@ function EnhancedShopSorting:sortDisplayItems(items)
                 end
             end
         end
-        local maxCapacity = math.max(table.unpack(capacities))
-        return maxCapacity
+
+        local minCapacity=0
+        local maxCapacity=0
+        Log:debug("name: %s", item.name)
+
+        if capacities[1] ~= nil then
+            minCapacity = math.min(table.unpack(capacities))
+        else
+            minCapacity = 0
+        end
+        if capacities[1] ~= nil then
+            maxCapacity = math.max(table.unpack(capacities))
+        else
+            maxCapacity = 0
+        end
+
+        if SORT_ORDER_ASC then
+            return maxCapacity
+        else
+            return minCapacity
+        end
     end
 
 
@@ -201,8 +225,8 @@ function EnhancedShopSorting:sortDisplayItems(items)
 
     sortCallbacks[SortMethod.CAPACITY] = function(item1, item2)
         local item1, item2 = getItems(item1, item2)
-        local capacity1 = getMaxCapacity(item1)
-        local capacity2 = getMaxCapacity(item2)
+        local capacity1 = getCapacity(item1)
+        local capacity2 = getCapacity(item2)
         return applySortOptions(ensureUnique(item1, item2, capacity1, capacity2))
     end
 
