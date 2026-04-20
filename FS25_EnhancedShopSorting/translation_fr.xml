@@ -12,6 +12,9 @@
         <text name="enum_sortMethod_power" text="Puissance de base (hp)"/>
         <text name="enum_sortMethod_speed" text="Vitesse maximale"/>
         <text name="enum_sortMethod_weight" text="Poids"/>
+        <text name="enum_sortMethod_capacity" text="Capacité" />
+        <text name="enum_sortMethod_workingwidth" text="Largeur de travail" />
+        <text name="enum_sortMethod_workingspeed" text="Vitesse de travail" />
         <text name="enum_groupMethod_none" text="Non, désactiver le regroupement"/>
         <text name="enum_groupMethod_mods" text="Oui, les mods de groupe durent"/>
         <text name="input_SORT_SHOP" text="Modifier le tri des magasins"/>
